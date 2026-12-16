@@ -152,6 +152,27 @@ Environment variables used by the application include:
 
 Never commit a real `.env` file, OAuth client secret, token-encryption key, or production credential to GitHub.
 
+## 👑 CodeEarn Pro Membership
+
+CodeEarn includes a Free plan and an optional **CodeEarn Pro** 30-day membership.
+
+- **Free:** public courses, standard achievements, and the student dashboard.
+- **Pro:** selected exclusive courses, a premium gold certificate design for Pro course credentials, and the Pro Member achievement badge.
+- The default Pro price is **₹299 for 30 days**. Set `CODEEARN_PRO_PRICE_PAISE` to change it (for example, `49900` = ₹499).
+- Membership does **not** auto-renew. Learners renew manually after expiry.
+- Pro checkout uses Razorpay Orders and server-side HMAC signature verification. No card, UPI PIN, or OTP details are stored by CodeEarn.
+- Premium courses are flagged in the database and the server checks active membership before granting access.
+
+### Enable Pro checkout
+
+1. Create or sign in to the platform owner's Razorpay account.
+2. Start with Razorpay **Test Mode** API keys and add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to the server environment.
+3. Optionally set `CODEEARN_PRO_PRICE_PAISE=29900`.
+4. Deploy/restart the server and test a complete subscription checkout before switching to Live Mode.
+5. Keep the Razorpay secret only in the hosting provider's environment settings. Never put it in React/Vite variables or commit it to GitHub.
+
+The membership checkout is unavailable until the owner configures both Razorpay keys. Existing individual course payments continue to use the separate manual administrator-verification workflow.
+
 ## 💳 Payment & Digital Resource Workflow
 
 CodeEarn currently uses a **manual verification workflow** rather than an integrated payment gateway:
