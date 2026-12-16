@@ -29,12 +29,12 @@ CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id I
 CREATE TABLE IF NOT EXISTS cloud_connections(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,provider TEXT NOT NULL,provider_email TEXT,access_token TEXT NOT NULL,refresh_token TEXT,expires_at INTEGER,created_at TEXT DEFAULT CURRENT_TIMESTAMP,UNIQUE(user_id,provider),FOREIGN KEY(user_id) REFERENCES users(id));
 CREATE TABLE IF NOT EXISTS social_accounts(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,provider TEXT NOT NULL,provider_id TEXT NOT NULL,email TEXT,UNIQUE(provider,provider_id),FOREIGN KEY(user_id) REFERENCES users(id));
 CREATE TABLE IF NOT EXISTS user_badges(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,badge_key TEXT NOT NULL,badge_name TEXT NOT NULL,description TEXT NOT NULL,level TEXT NOT NULL,earned_at TEXT DEFAULT CURRENT_TIMESTAMP,UNIQUE(user_id,badge_key),FOREIGN KEY(user_id) REFERENCES users(id));
+`);
 if(!db.prepare('PRAGMA table_info(users)').all().some(col=>col.name==='public_profile'))db.exec('ALTER TABLE users ADD COLUMN public_profile INTEGER NOT NULL DEFAULT 0');
 if(!db.prepare('PRAGMA table_info(courses)').all().some(col=>col.name==='is_pro'))db.exec('ALTER TABLE courses ADD COLUMN is_pro INTEGER NOT NULL DEFAULT 0');
 db.exec(`CREATE TABLE IF NOT EXISTS memberships(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,order_id TEXT NOT NULL,payment_id TEXT NOT NULL UNIQUE,starts_at TEXT NOT NULL,expires_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active',created_at TEXT DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id));
 CREATE TABLE IF NOT EXISTS membership_orders(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,order_id TEXT UNIQUE NOT NULL,amount INTEGER NOT NULL,currency TEXT NOT NULL DEFAULT 'INR',status TEXT NOT NULL DEFAULT 'created',created_at TEXT DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id));`);
 db.prepare("UPDATE courses SET is_pro=1 WHERE title IN ('Java Masterclass','C# Fundamentals','Kotlin Basics','Go Programming','Ruby Basics')").run();
-`);
 const courseSeed = [
 ['C Programming','Programming','Beginner',499,'Build a strong foundation in structured programming.','Basics|Variables and data types|Operators|Conditions and loops|Functions|Arrays and strings|Pointers|Structures and file handling'],
 ['C++ Programming','Programming','Beginner',599,'Learn object-oriented programming with C++.','Syntax and basics|Conditions and loops|Functions|Classes and objects|Inheritance|Polymorphism|STL|File handling'],
