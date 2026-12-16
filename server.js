@@ -110,8 +110,8 @@ app.post('/api/logout',requireUser,(req,res)=>req.session.destroy(()=>res.json({
 app.post('/api/enroll',requireUser,(req,res)=>{
  const id=Number(req.body.courseId), c=db.prepare('SELECT * FROM courses WHERE id=?').get(id); if(!c)return res.status(404).json({error:'Course not found.'});
  if(c.is_pro&&!hasPro(req.session.user.id))return res.status(403).json({error:'This is a Pro-only course. Upgrade to CodeEarn Pro to enroll.'});
- db.prepare('INSERT OR IGNORE INTO enrollments(user_id,course_id,status) VALUES(?,?,?)').run(req.session.user.id,id,c.price===0?'approved':'pending');
- if(c.price===0)awardBadges(req.session.user.id);res.json({message:c.price===0?'You are enrolled.':'Enrollment request saved. Submit payment reference after paying.'});
+ db.prepare('INSERT OR IGNORE INTO enrollments(user_id,course_id,status) VALUES(?,?,?)').run(req.session.user.id,id,(c.price===0||c.is_pro)?'approved':'pending');
+ if(c.price===0||c.is_pro)awardBadges(req.session.user.id);res.json({message:(c.price===0||c.is_pro)?'You are enrolled.':'Enrollment request saved. Submit payment reference after paying.'});
 });
 app.post('/api/payment-reference',requireUser,(req,res)=>{
  const courseId=Number(req.body.courseId), reference=String(req.body.reference||'').trim();
