@@ -34,7 +34,7 @@ if(!db.prepare('PRAGMA table_info(users)').all().some(col=>col.name==='public_pr
 if(!db.prepare('PRAGMA table_info(courses)').all().some(col=>col.name==='is_pro'))db.exec('ALTER TABLE courses ADD COLUMN is_pro INTEGER NOT NULL DEFAULT 0');
 db.exec(`CREATE TABLE IF NOT EXISTS memberships(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,order_id TEXT NOT NULL,payment_id TEXT NOT NULL UNIQUE,starts_at TEXT NOT NULL,expires_at TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active',created_at TEXT DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id));
 CREATE TABLE IF NOT EXISTS membership_orders(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,order_id TEXT UNIQUE NOT NULL,amount INTEGER NOT NULL,currency TEXT NOT NULL DEFAULT 'INR',status TEXT NOT NULL DEFAULT 'created',created_at TEXT DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(user_id) REFERENCES users(id));`);
-db.prepare("UPDATE courses SET is_pro=1 WHERE title IN ('Java Masterclass','C# Fundamentals','Kotlin Basics','Go Programming','Ruby Basics')").run();
+
 const courseSeed = [
 ['C Programming','Programming','Beginner',499,'Build a strong foundation in structured programming.','Basics|Variables and data types|Operators|Conditions and loops|Functions|Arrays and strings|Pointers|Structures and file handling'],
 ['C++ Programming','Programming','Beginner',599,'Learn object-oriented programming with C++.','Syntax and basics|Conditions and loops|Functions|Classes and objects|Inheritance|Polymorphism|STL|File handling'],
@@ -53,6 +53,7 @@ if (!db.prepare('SELECT COUNT(*) n FROM courses').get().n) {
  const insert = db.prepare('INSERT INTO courses(title,category,level,price,description,lessons) VALUES(?,?,?,?,?,?)');
  const tx = db.transaction(rows => rows.forEach(row => insert.run(...row))); tx(courseSeed);
 }
+db.prepare("UPDATE courses SET is_pro=1 WHERE title IN ('Java Masterclass','C# Fundamentals','Kotlin Basics','Go Programming','Ruby Basics')").run();
 if (!db.prepare('SELECT COUNT(*) n FROM products').get().n) {
  const insert = db.prepare('INSERT INTO products(title,kind,price,description) VALUES(?,?,?,?)');
  [['CSE Interview Notes','PDF Notes',99,'Quick revision notes for programming and technical interviews.'],['Web Portfolio Template','Website Template',149,'A responsive starter for your developer portfolio.'],['Student Project Pack','Source Code',249,'Beginner-friendly project source with setup notes.'],['SQL Practice Set','Practice Pack',79,'SQL exercises for DBMS and placement preparation.']].forEach(x=>insert.run(...x));
