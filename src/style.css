@@ -188,4 +188,4 @@ body{background:radial-gradient(ellipse at 80% -15%,#342713 0,transparent 38%),#
 .nav-pro{color:#e8cc75!important;font-weight:800!important}
 .pro-course-chip{display:inline-flex;align-items:center;margin:0 16px 14px;padding:5px 9px;border:1px solid #9c7a30;border-radius:20px;background:#c9a22718;color:#e7ca70;font-size:9px;font-weight:800;letter-spacing:1px}
 .tile-bottom b{font-size:12px}
-.certificate-paper:has(.pro-certificate){border:5px double #b58c36}
+.certificate-paper.pro-certificate{border:5px double #b58c36;box-shadow:0 0 0 7px #b58c3622,0 18px 60px #0008}
