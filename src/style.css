@@ -83,3 +83,103 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .toast{position:fixed;z-index:90;top:90px;right:24px;display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 32px));padding:13px 17px;border:1px solid #b9e9df;border-radius:12px;background:#f1fffb;color:#176d63;box-shadow:0 14px 40px #102d401c;font-size:12px;font-weight:700;text-align:left;cursor:pointer}
 @media(max-width:720px){.cursor-fx{display:none}.scroll-progress{height:2px}.toast{top:78px;right:12px}}
 @media(prefers-reduced-motion:reduce){.page-wrap{animation:none}.course-tile,.product-tile,.tile-image img,.product-art{transition:none}}
+
+
+/* =========================================================
+   CODEEARN LUXE — BLACK & GOLD BRAND SYSTEM
+   ========================================================= */
+:root{
+  --ce-black:#080808;--ce-panel:#11100d;--ce-panel-2:#17140e;
+  --ce-gold:#d6ad52;--ce-gold-light:#f4df9b;--ce-gold-deep:#8d6828;
+  --ce-ivory:#f5f0e5;--ce-muted:#aaa394;--ce-line:#3a3020;
+  --ce-glow:rgba(214,173,82,.18);
+}
+html,body{background:#080808!important;color:var(--ce-ivory)!important}
+body{background:radial-gradient(ellipse at 80% -15%,#342713 0,transparent 38%),#080808!important}
+.ambient-background{background:radial-gradient(ellipse at 70% 0%,#30230f 0,transparent 45%),#080808!important}
+.ambient-orb{opacity:.13!important;filter:blur(100px)!important}
+.orb-one,.orb-two,.orb-three{background:#c99b3d!important}
+.ambient-grid{opacity:.12!important;background-image:linear-gradient(#d6ad5214 1px,transparent 1px),linear-gradient(90deg,#d6ad5214 1px,transparent 1px)!important}
+.topbar{background:rgba(8,8,8,.9)!important;border-bottom:1px solid #d6ad5233!important;color:var(--ce-ivory)!important}
+.brand{color:var(--ce-ivory)!important;letter-spacing:.2px}
+.brand>span:not(.brand-symbol){color:var(--ce-gold)!important}
+.brand-symbol{background:linear-gradient(145deg,#f4df9b,#9b702a)!important;color:#100d07!important;box-shadow:0 5px 18px #d6ad5233!important;border-radius:9px!important}
+.brand small{color:#b79a5d!important}
+.nav-links a,.nav-user{color:#d6cfbf!important}
+.nav-links a:hover,.footer-links a:hover{color:var(--ce-gold-light)!important}
+.nav-login{border-color:#8d6828!important;color:var(--ce-gold-light)!important}
+.nav-cta,.primary-btn{background:linear-gradient(110deg,#8d6828,#e2bf68 55%,#a77b30)!important;color:#100d07!important;border:1px solid #e6c978!important;box-shadow:0 8px 25px #d6ad5220!important}
+.nav-cta:hover,.primary-btn:hover{box-shadow:0 12px 34px #d6ad5240!important;filter:brightness(1.08)}
+.secondary-btn{background:#15120c!important;border:1px solid #8d6828!important;color:var(--ce-gold-light)!important}
+.eyebrow-v2{color:var(--ce-gold)!important}
+.hero-content h1,.inner-hero h1,.detail-grid h1{color:var(--ce-ivory)!important}
+.hero-content h1 span,.inner-hero h1 span{background:linear-gradient(100deg,#f4df9b,#c99b3d 55%,#8d6828)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.hero-content>p,.inner-hero>p,.section-top p,.hero-proof small,.tile-body p,.product-info p{color:var(--ce-muted)!important}
+.hero-photo,.detail-photo{border:1px solid #d6ad5244!important;box-shadow:0 22px 65px #0009,0 0 35px #d6ad5210!important}
+.floating-code,.floating-stat{background:#11100d!important;border:1px solid #a17a35!important;color:var(--ce-gold-light)!important}
+.trust-strip{border-block-color:#d6ad522b!important}
+.trust-strip span,.trust-strip svg{color:#c8b98f!important}
+.content-section h2,.section-top h2,.promo-band h2,.curriculum h2,.dashboard-panel h2{color:var(--ce-ivory)!important}
+.course-tile,.product-tile,.dashboard-panel,.enroll-card,.contact-card,.curriculum{background:linear-gradient(145deg,#17140f,#0e0d0a)!important;border:1px solid #4a3a20!important;box-shadow:0 14px 40px #0008!important}
+.course-tile:hover,.product-tile:hover{border-color:#c99b3d!important;box-shadow:0 22px 50px #000a,0 0 25px #d6ad5214!important}
+.tile-body h3,.product-info h3,.tile-bottom b,.detail-grid h1,.enroll-card h2{color:var(--ce-ivory)!important}
+.tile-bottom{border-color:#3b3020!important}
+.tile-bottom span,.text-link{color:var(--ce-gold)!important}
+.tile-meta{color:#a99d83!important}
+.tile-meta span{color:var(--ce-gold)!important}
+.tile-image:after{background:linear-gradient(0deg,#080808d9,transparent 75%)!important}
+.promo-band{background:linear-gradient(120deg,#17130c,#28200f)!important;border:1px solid #7d602b!important}
+.promo-band p{color:#c1b69e!important}
+.promo-band>img{border:1px solid #d6ad5244!important}
+.course-tools label,.course-tools select,.course-tools input,.auth-box input,.manual-pay input{background:#0d0c09!important;border-color:#554326!important;color:var(--ce-ivory)!important}
+.course-tools label{color:var(--ce-gold)!important}
+.course-tools input::placeholder,.auth-box input::placeholder{color:#807967!important}
+.course-tools select option{background:#11100d;color:#f5f0e5}
+.detail-grid>div>p,.enroll-card>p,.fine-print,.muted{color:#aaa394!important}
+.curriculum>div{border-color:#3b3020!important;color:#ded5c2!important}
+.curriculum>div span,.curriculum>div svg,.enroll-card li svg{color:var(--ce-gold)!important}
+.enroll-card ul{border-color:#3b3020!important}
+.enroll-card li{color:#c8bea9!important}
+.product-art,.art-1,.art-2,.art-3{background:linear-gradient(135deg,#1c170d,#705323)!important;color:var(--ce-gold-light)!important}
+.product-info>div{border-color:#3b3020!important}
+.product-info button,.mini-approve,.cloud-certs button,.cloud-save-actions button{background:#2a2111!important;color:var(--ce-gold-light)!important;border:1px solid #8d6828!important}
+.auth-page{background:#100e0a!important;border:1px solid #5c4520!important;box-shadow:0 25px 80px #000b,0 0 40px #d6ad520c!important}
+.auth-visual{background:#171109!important}
+.auth-visual:after{background:linear-gradient(0deg,#080705f2,rgba(8,7,5,.1) 90%)!important}
+.auth-visual .eyebrow-v2{color:var(--ce-gold-light)!important}
+.auth-visual h2{color:#fff6df!important}
+.auth-box h1{color:var(--ce-ivory)!important}
+.auth-box>p,.auth-box label,.auth-switch,.oauth-note{color:#b5aa94!important}
+.auth-box input:focus{border-color:var(--ce-gold)!important;box-shadow:0 0 0 3px #d6ad521c!important}
+.auth-switch a{color:var(--ce-gold-light)!important}
+.oauth-divider{color:#a99b7d!important}
+.oauth-divider:before,.oauth-divider:after{background:#514126!important}
+.oauth-btn{background:#15120d!important;border-color:#5b4725!important;color:#e8dec8!important}
+.oauth-btn b{color:var(--ce-gold)!important}
+.oauth-btn:hover{background:#211a0e!important;border-color:var(--ce-gold)!important}
+.dash-stats>div{background:#15120d!important;border-color:#49391f!important}
+.dash-stats svg{color:var(--ce-gold)!important}
+.dash-stats b,.dash-title b{color:var(--ce-ivory)!important}
+.dash-stats small,.dash-title small{color:#aaa394!important}
+.dash-row{border-color:#3b3020!important}
+.dash-icon{background:#2a2111!important;color:var(--ce-gold)!important}
+.state{background:#29251d!important;color:#d2c6ad!important}
+.state.approved,.state.verified{background:#1d3025!important;color:#9bd2a8!important}
+.state.pending{background:#382b16!important;color:#e4c477!important}
+.cloud-panel>p,.cloud-panel>small,.cert-cloud-hint{color:#b2a78f!important}
+.cloud-connected{background:#1d3025!important;color:#9bd2a8!important}
+.site-footer{background:#050505!important;border-top:1px solid #d6ad5238!important;color:#cfc4ac!important}
+.site-footer p,.footer-copy{color:#a69b84!important}
+.footer-links a{color:#d4c7aa!important}
+.toast{background:#211a0e!important;border-color:#8d6828!important;color:#f4df9b!important}
+.scroll-progress{background:linear-gradient(90deg,#8d6828,#f4df9b,#b17d2e)!important;box-shadow:0 0 14px #d6ad5277!important}
+.cursor-halo{border-color:#d6ad52!important;background:#d6ad5215!important}
+.cursor-dot{background:#f4df9b!important;box-shadow:0 0 12px #d6ad52!important}
+.hero-proof .proof-avatars i{background:#342714!important;color:#f4df9b!important;border-color:#8d6828!important}
+.empty-state,.contact-card{color:#b7aa90!important}
+.empty-state h1,.empty-state h2,.contact-card h2{color:var(--ce-ivory)!important}
+.about-grid h2{color:var(--ce-ivory)!important}
+.about-grid p{color:#b5aa94!important}
+.certificate-paper{background:#fffdf6!important;color:#252014!important}
+@media(max-width:620px){.nav-links{background:#0d0c09!important;border-bottom:1px solid #6e5227!important}.nav-links a{color:#e9dfc9!important}}
+@media(prefers-reduced-motion:reduce){.ambient-orb{animation:none!important}}
