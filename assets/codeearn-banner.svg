@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">CodeEarn — Learn. Build. Earn.</title>
+  <desc id="desc">A premium black and gold banner for the CodeEarn learning and digital resources platform.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".42" stop-color="#d6ad52"/><stop offset="1" stop-color="#8e6722"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#b58a36" stop-opacity=".22"/><stop offset="1" stop-color="#b58a36" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#d6ad52" stroke-opacity=".09" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#090909"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+  <circle cx="930" cy="210" r="340" fill="url(#glow)"/>
+  <path d="M825 0L1200 0 1200 420 1000 420Z" fill="#d6ad52" opacity=".035"/>
+  <path d="M850 55H1145V365H850Z" fill="none" stroke="#d6ad52" stroke-opacity=".28"/>
+  <path d="M875 80H1120V340H875Z" fill="none" stroke="#d6ad52" stroke-opacity=".14"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M920 165L865 210 920 255"/>
+    <path d="M1080 165L1135 210 1080 255"/>
+    <path d="M1030 145L970 275"/>
+  </g>
+  <g fill="url(#gold)">
+    <circle cx="1000" cy="105" r="4"/><circle cx="1000" cy="315" r="4"/>
+  </g>
+  <text x="86" y="105" fill="#d6ad52" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="7">THE DIGITAL LEARNING PLATFORM</text>
+  <text x="80" y="220" fill="url(#gold)" font-family="Arial,Helvetica,sans-serif" font-size="92" font-weight="700" letter-spacing="2">CODEEARN</text>
+  <rect x="86" y="252" width="110" height="4" rx="2" fill="url(#gold)"/>
+  <text x="86" y="302" fill="#f4f0e6" font-family="Arial,Helvetica,sans-serif" font-size="28" letter-spacing="2">LEARN. BUILD. EARN.</text>
+  <text x="86" y="350" fill="#aaa49a" font-family="Arial,Helvetica,sans-serif" font-size="17" letter-spacing="1.5">COURSES  •  DIGITAL RESOURCES  •  SKILL DEVELOPMENT</text>
+  <text x="1115" y="390" text-anchor="end" fill="#d6ad52" opacity=".7" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="3">EST. CODE • CREATE • GROW</text>
+</svg>
