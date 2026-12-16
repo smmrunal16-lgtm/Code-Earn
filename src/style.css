@@ -183,3 +183,9 @@ body{background:radial-gradient(ellipse at 80% -15%,#342713 0,transparent 38%),#
 .certificate-paper{background:#fffdf6!important;color:#252014!important}
 @media(max-width:620px){.nav-links{background:#0d0c09!important;border-bottom:1px solid #6e5227!important}.nav-links a{color:#e9dfc9!important}}
 @media(prefers-reduced-motion:reduce){.ambient-orb{animation:none!important}}
+
+/* CodeEarn Pro membership and exclusive course labels */
+.nav-pro{color:#e8cc75!important;font-weight:800!important}
+.pro-course-chip{display:inline-flex;align-items:center;margin:0 16px 14px;padding:5px 9px;border:1px solid #9c7a30;border-radius:20px;background:#c9a22718;color:#e7ca70;font-size:9px;font-weight:800;letter-spacing:1px}
+.tile-bottom b{font-size:12px}
+.certificate-paper:has(.pro-certificate){border:5px double #b58c36}
